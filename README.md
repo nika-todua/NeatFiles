@@ -1,25 +1,54 @@
 # 📂 File Organizer
 
-A simple Python script to **organize files by extension** inside a chosen directory.  
-It moves all files into folders based on their extensions (e.g. `.jpg` → `JPG/`), while **ignoring existing folders**.  
+A **fast and simple Python script** to automatically organize files by extension in any directory.  
+It moves all files into subfolders named after their file extensions (e.g., `.jpg` → `JPG/`) while **ignoring existing folders**.
 
-This is useful for cleaning up messy folders such as **Desktop**, **Downloads**, or any directory with lots of mixed files.
+This is perfect for cleaning up messy directories such as **Desktop**, **Downloads**, or project folders.
 
 ---
 
 ## ✨ Features
-- ✅ Organizes files into subfolders by extension  
-- ✅ Does **not** move or modify existing folders  
-- ✅ Automatically renames duplicates (`file.txt`, `file (1).txt`, `file (2).txt`, …)  
+
+- ✅ Organizes files into folders by their extensions  
+- ✅ Skips existing directories (does not move folders)  
+- ✅ Automatically handles duplicate file names (`file.txt`, `file (1).txt`, `file (2).txt`)  
 - ✅ Works on **Windows, Linux, and macOS**  
-- ✅ Supports `.lnk` (Windows shortcuts) and other file types  
-- ✅ Simple to use – just provide the full path to the folder  
+- ✅ Supports `.lnk` (shortcuts) and all file types  
+- ✅ Fast execution for directories with many files  
 
 ---
 
-## 🚀 Usage
+## 🚀 How to Use
 
 ### 1. Clone this repository
+
 ```bash
 git clone https://github.com/nika-todua/NeatFiles.git
 cd NeatFiles
+```
+### 2. Enter the folder path
+
+```bash
+Enter the full path of the directory: C:\Users\John\Desktop
+```
+### 📂 Example
+Before running:
+```bash
+Desktop/
+  photo.jpg
+  doc1.pdf
+  shortcut.lnk
+  notes.txt
+```
+After running:
+```bash
+Desktop/
+  JPG/
+    photo.jpg
+  PDF/
+    doc1.pdf
+  LNK/
+    shortcut.lnk
+  TXT/
+    notes.txt
+```
