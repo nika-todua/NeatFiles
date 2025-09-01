@@ -5,6 +5,12 @@ import sys
 import shutil
 from pathlib import Path
 
+# ჩამოთვლილი ფოტო ფორმატები
+PHOTO_EXTENSIONS = {"jpg", "jpeg", "png", "gif", "bmp", "tiff", "webp"}
+
+# ვიდეოების ფორმატები
+VIDEO_EXTENSIONS = {"mp4", "mov", "avi", "mkv", "flv", "wmv", "m4v"}
+
 
 def ensure_dir(path: Path) -> None:
     """Create a directory if it does not exist."""
@@ -12,10 +18,7 @@ def ensure_dir(path: Path) -> None:
 
 
 def next_available_name(target: Path) -> Path:
-    """
-    Return a free file path. If the file exists,
-    append (1), (2), etc. until available.
-    """
+    """Return a free file path. If the file exists, append (1), (2), etc. until available."""
     if not target.exists():
         return target
 
@@ -33,7 +36,9 @@ def next_available_name(target: Path) -> Path:
 def organize_folder(folder_path: Path) -> None:
     """
     Organize files inside the given folder:
-    - Move files into subfolders named after their extension.
+    - Move photos into 'Photos' folder.
+    - Move videos into 'Videos' folder.
+    - Other files are moved based on their extension.
     - Folders are ignored.
     - If no extension, move into "_no_ext".
     """
@@ -42,18 +47,34 @@ def organize_folder(folder_path: Path) -> None:
         sys.exit(1)
 
     moved = 0
-    for entry in folder_path.iterdir():
-        if entry.is_dir():
-            continue  # skip directories
 
+    def _classify(entry: Path) -> str:
         ext = entry.suffix.lower().lstrip(".")
-        folder_name = ext.upper() if ext else "_no_ext"
+        if ext in PHOTO_EXTENSIONS:
+            return "Photos"
+        if ext in VIDEO_EXTENSIONS:
+            return "Videos"
+        return ext.upper() if ext else "_no_ext"
+
+    for entry in folder_path.iterdir():
+        # only process regular files
+        if not entry.is_file():
+            continue
+
+        # skip hidden files
+        if entry.name.startswith("."):
+            continue
+
+        folder_name = _classify(entry)
         target_dir = folder_path / folder_name
         ensure_dir(target_dir)
 
-        target_path = next_available_name(target_dir / entry.name)
-        shutil.move(str(entry), str(target_path))
-        moved += 1
+        try:
+            target_path = next_available_name(target_dir / entry.name)
+            shutil.move(str(entry), str(target_path))
+            moved += 1
+        except Exception as exc:
+            print(f"⚠️ Could not move {entry.name}: {exc}")
 
     print(f"✅ Organized {moved} files in: {folder_path}")
 
